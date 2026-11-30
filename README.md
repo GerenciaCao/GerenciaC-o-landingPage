@@ -6,7 +6,7 @@ Desenvolvida para o **Demo Day do Instituto PROA**, a landing page do GerenciaC�
 
 Por meio de um QR Code ou do Linktree da equipe, o público pode acessar o site, conhecer nossa solução e **experimentar o aplicativo diretamente pelo navegador, sem precisar baixá-lo ou instalá-lo**.
 
-![Landing Page GerenciaCÃO](images/capalandingpage)
+![Landing Page GerenciaCÃO](images/capalandingpage.png)
 
 ## Conheça o GerenciaCÃO
 
