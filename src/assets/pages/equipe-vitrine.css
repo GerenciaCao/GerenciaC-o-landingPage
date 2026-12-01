@@ -1,0 +1,439 @@
+
+/* ==========================================
+   EQUIPE — GERENCIACÃO
+   Layout responsivo e identidade visual
+========================================== */
+
+.equipe-vitrine {
+  --equipe-laranja: #ef8e19;
+  --equipe-amarelo: #ffad1f;
+  --equipe-marrom: #753c1d;
+  --equipe-creme: #fff8ef;
+  --equipe-texto: #191919;
+
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  color: var(--equipe-texto);
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   ABERTURA
+========================================== */
+
+.equipe-vitrine-abertura {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 80px 24px 70px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.equipe-vitrine-etiqueta {
+  display: block;
+  color: var(--equipe-marrom);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.equipe-vitrine-abertura h1 {
+  margin: 18px 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.equipe-vitrine-abertura > p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: #686868;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FOTO DO GRUPO
+========================================== */
+
+.equipe-vitrine-foto-moldura {
+  position: relative;
+  max-width: 950px;
+  margin: 55px auto 0;
+  isolation: isolate;
+}
+
+/* Detalhe decorativo atrás da foto */
+.equipe-vitrine-foto-moldura::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12px -9px -12px 9px;
+
+  border-radius: 20px;
+  background: linear-gradient(
+    110deg,
+    var(--equipe-laranja),
+    var(--equipe-amarelo)
+  );
+  transform: rotate(-1.2deg);
+}
+
+.equipe-vitrine-foto-grupo {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--equipe-creme);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Mantém toda a foto visível, sem cortar integrantes */
+.equipe-vitrine-foto-grupo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Exibido antes de adicionar a fotografia */
+.equipe-vitrine-foto-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 250px;
+  padding: 25px;
+}
+
+.equipe-vitrine-foto-placeholder span {
+  font-size: 50px;
+}
+
+.equipe-vitrine-foto-placeholder p {
+  margin: 0;
+  color: var(--equipe-marrom);
+  font-weight: 600;
+}
+
+/* ==========================================
+   LISTA DE INTEGRANTES
+========================================== */
+
+.equipe-vitrine-integrantes {
+  padding: 70px 24px 100px;
+  background: #fffaf4;
+}
+
+.equipe-vitrine-titulo {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.equipe-vitrine-titulo h2 {
+  margin: 16px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+}
+
+.equipe-vitrine-titulo p {
+  margin: 0;
+  color: #686868;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Cards lado a lado em telas maiores */
+.equipe-vitrine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   CARD INDIVIDUAL
+========================================== */
+
+.equipe-vitrine-card {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid #f0c58d;
+  border-radius: 18px;
+  background: #ffffff;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.equipe-vitrine-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+
+/* Foto maior, quadrada e com cantos arredondados */
+.equipe-vitrine-avatar {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  box-sizing: border-box;
+  border: 2px solid #ef8e19;
+  border-radius: 12px;
+
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+
+/* Avatar usado quando a foto não está disponível */
+.equipe-vitrine-sem-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--equipe-creme);
+  color: var(--equipe-marrom);
+}
+
+.equipe-vitrine-sem-foto svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* Dados do integrante */
+.equipe-vitrine-dados {
+  min-width: 0;
+}
+
+.equipe-vitrine-dados h3 {
+  margin: 0 0 7px;
+  color: var(--equipe-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.equipe-vitrine-dados p {
+  margin: 0 0 14px;
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   GITHUB E LINKEDIN
+========================================== */
+
+.equipe-vitrine-redes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.equipe-vitrine-rede {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  background: var(--equipe-creme);
+  color: var(--equipe-marrom);
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.equipe-vitrine-rede svg {
+  width: 20px;
+  height: 20px;
+}
+
+a.equipe-vitrine-rede:hover {
+  background: var(--equipe-amarelo);
+  transform: translateY(-2px);
+}
+
+a.equipe-vitrine-rede:focus-visible {
+  outline: 3px solid var(--equipe-laranja);
+  outline-offset: 3px;
+}
+
+/* Ícones aguardando os perfis individuais */
+.equipe-vitrine-rede-inativa {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLETS
+========================================== */
+
+@media (max-width: 800px) {
+  .equipe-vitrine-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+  .equipe-vitrine-abertura {
+    padding: 55px 20px 55px;
+  }
+
+  .equipe-vitrine-abertura h1 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .equipe-vitrine-abertura > p {
+    font-size: 14px;
+  }
+
+  .equipe-vitrine-foto-moldura {
+    margin-top: 35px;
+  }
+
+  .equipe-vitrine-foto-moldura::before {
+    inset: 7px -5px -7px 5px;
+    border-radius: 13px;
+  }
+
+  .equipe-vitrine-foto-grupo {
+    border-radius: 12px;
+  }
+
+  .equipe-vitrine-foto-placeholder {
+    min-height: 180px;
+  }
+
+  .equipe-vitrine-integrantes {
+    padding: 55px 16px 75px;
+  }
+
+  .equipe-vitrine-titulo {
+    margin-bottom: 30px;
+  }
+
+  .equipe-vitrine-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  
+/* Card mobile: foto maior e informações à direita */
+.equipe-vitrine-card {
+  display: grid;
+  grid-template-columns:
+    clamp(100px, 30vw, 124px)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+
+  border-radius: 15px;
+}
+
+/* Fotografia quadrada, ocupando a área disponível */
+.equipe-vitrine-avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+
+/* Acessibilidade: reduz animações quando solicitado */
+@media (prefers-reduced-motion: reduce) {
+  .equipe-vitrine-card,
+  .equipe-vitrine-rede {
+    transition: none;
+  }
+}
+
+}
+
+
+/* ==========================================
+   PROPORÇÃO ENTRE FOTO E INFORMAÇÕES
+========================================== */
+
+/* Centraliza as informações em relação à foto */
+.equipe-vitrine-dados {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Nome do integrante */
+.equipe-vitrine-dados h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 9px;
+}
+
+/* Função do integrante */
+.equipe-vitrine-dados p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0 0 15px;
+}
+
+/* ==========================================
+   AJUSTES PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+  .equipe-vitrine-dados h3 {
+    font-size: 18px;
+    line-height: 1.25;
+    margin-bottom: 7px;
+  }
+
+  .equipe-vitrine-dados p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 11px;
+  }
+
+  .equipe-vitrine-redes {
+    gap: 10px;
+  }
+
+  .equipe-vitrine-rede {
+    width: 42px;
+    height: 42px;
+  }
+
+}

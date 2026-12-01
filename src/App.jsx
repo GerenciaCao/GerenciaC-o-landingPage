@@ -7,7 +7,11 @@ import Contato from "./assets/pages/contato";
 import Equipe from "./assets/pages/equipe";
 import Sobre from "./assets/pages/sobre";
 import Funcionalidades from "./assets/pages/funcionalidades";
+import Planos from "./assets/pages/planos";
 import "./mobile.css";
+
+import Rodape from "./components/rodape";
+
 
 /* ==========================================
    MENU DE NAVEGAÇÃO
@@ -17,6 +21,7 @@ import "./mobile.css";
 const paginas = [
   { id: "inicio", nome: "Início" },
   { id: "funcionalidades", nome: "Funcionalidades" },
+  { id: "planos", nome: "Planos" },
   { id: "sobre", nome: "Sobre" },
   { id: "equipe", nome: "Equipe" },
   { id: "contato", nome: "Contato" },
@@ -114,6 +119,22 @@ function App() {
         // Exibe as seções amarelas do aplicativo.
         <Funcionalidades />
 
+
+      ) : paginaAtual === "planos" ? (
+
+      
+<Planos
+  onExperimentar={() =>
+    navegarPara("funcionalidades")
+  }
+  onContato={() =>
+    navegarPara("contato")
+  }
+/>
+
+
+
+
       ) : paginaAtual === "sobre" ? (
 
         // Exibe a história e o propósito do projeto.
@@ -141,7 +162,11 @@ function App() {
           <p>Esta página não está disponível.</p>
         </main>
 
+
       )}
+
+ {/* Rodapé exibido em todas as páginas */}
+    <Rodape onNavigate={navegarPara} />
 
     </div>
   );

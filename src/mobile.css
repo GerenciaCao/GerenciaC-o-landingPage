@@ -81,8 +81,9 @@
     min-height: auto;
   }
 
+  /* Evita que a regra mobile reamplie o telefone de 290px para 350px. */
   .gc-demo .gc-demo__aparelho {
-    width: min(100%, 350px);
+    width: min(100%, 300px);
   }
 
   .gc-demo__inner {
@@ -121,5 +122,12 @@
   .formulario-campo textarea {
     font-size: 16px;
     min-height: 48px;
+  }
+}
+
+/* Em telas bem estreitas, o aparelho acompanha a largura disponível. */
+@media (max-width: 390px) {
+  .gc-demo .gc-demo__aparelho {
+    width: min(100%, 281px);
   }
 }

@@ -1,0 +1,353 @@
+
+/* ==========================================
+   PÁGINA DE PLANOS — GERENCIACÃO
+========================================== */
+
+.pagina-planos {
+  width: 100%;
+  min-height: 80vh;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   APRESENTAÇÃO
+========================================== */
+
+.planos-hero {
+  padding: 75px 24px 35px;
+  text-align: center;
+}
+
+.planos-subtitulo {
+  color: #e98b18;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.planos-hero h1 {
+  margin: 15px 0;
+  color: #191919;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+}
+
+.planos-hero p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ÁREA DOS PLANOS
+========================================== */
+
+.planos-area {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px 24px 80px;
+  box-sizing: border-box;
+}
+
+/* Dois cards lado a lado no computador */
+.planos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   CARD DOS PLANOS
+========================================== */
+
+.plano-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.plano-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* Destaque do plano Premium */
+.plano-premium {
+  border: 2px solid #f47721;
+}
+
+.plano-cabecalho h2 {
+  margin: 0 0 12px;
+  color: #222222;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.plano-descricao {
+  min-height: 48px;
+  margin: 0;
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   PREÇOS
+========================================== */
+
+.plano-preco {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 25px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.plano-preco strong {
+  color: #191919;
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.plano-preco span {
+  color: #777777;
+  font-size: 14px;
+}
+
+/* ==========================================
+   BENEFÍCIOS
+========================================== */
+
+.plano-beneficios {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 28px 0 35px;
+  padding: 0;
+  list-style: none;
+}
+
+.plano-beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Ícones de confirmação */
+.plano-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #2453d8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Ícones do Premium em laranja */
+.plano-premium .plano-check {
+  background-color: #f47721;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.plano-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 9px;
+  background-color: #2453d8;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Botão Premium */
+.plano-premium .plano-botao {
+  background-color: #f47721;
+}
+
+.plano-botao:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.93);
+}
+
+.plano-botao:focus-visible {
+  outline: 3px solid #191919;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   OBSERVAÇÃO
+========================================== */
+
+.planos-observacao {
+  max-width: 850px;
+  margin: 25px auto 0;
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULAR
+========================================== */
+
+@media (max-width: 768px) {
+
+  .planos-hero {
+    padding: 55px 20px 28px;
+  }
+
+  .planos-hero h1 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .planos-hero p {
+    font-size: 15px;
+  }
+
+  .planos-area {
+    padding: 15px 18px 60px;
+  }
+
+  /* Um card abaixo do outro */
+  .planos-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    gap: 24px;
+  }
+
+  .plano-card {
+    padding: 28px 22px;
+  }
+
+  .plano-descricao {
+    min-height: auto;
+  }
+
+  .plano-beneficios {
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .plano-beneficios li {
+    font-size: 14px;
+  }
+
+  .planos-observacao {
+    max-width: 460px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plano-card,
+  .plano-botao {
+    transition: none;
+  }
+}
+
+
+
+/* ==========================================
+   PALETA DE CORES — GERENCIACÃO
+========================================== */
+
+.pagina-planos {
+  --cor-amarelo: #ffad1f;
+  --cor-laranja: #ef8e19;
+  --cor-marrom: #753c1d;
+  --cor-creme: #fff8ef;
+  --cor-texto: #191919;
+
+  background-color: #fffdf9;
+}
+
+/* Títulos e detalhes */
+.pagina-planos .planos-subtitulo {
+  color: var(--cor-marrom);
+}
+
+.pagina-planos .planos-hero h1,
+.pagina-planos .plano-cabecalho h2 {
+  color: var(--cor-texto);
+}
+
+/* Card gratuito */
+.pagina-planos .plano-gratuito {
+  background-color: #ffffff;
+  border: 1px solid #e9e0d5;
+}
+
+.pagina-planos .plano-gratuito .plano-check,
+.pagina-planos .plano-gratuito .plano-botao {
+  background-color: var(--cor-marrom);
+  color: #ffffff;
+}
+
+/* Card Premium */
+.pagina-planos .plano-premium {
+  background-color: #ffffff;
+  border: 2px solid var(--cor-laranja);
+}
+
+.pagina-planos .plano-premium .plano-check {
+  background-color: var(--cor-laranja);
+  color: #ffffff;
+}
+
+.pagina-planos .plano-premium .plano-botao {
+  background-color: var(--cor-amarelo);
+  color: var(--cor-texto);
+}
+
+/* Interação dos botões */
+.pagina-planos .plano-botao:hover {
+  filter: brightness(0.93);
+}
+
+/* Acessibilidade */
+.pagina-planos .plano-botao:focus-visible {
+  outline: 3px solid var(--cor-marrom);
+  outline-offset: 3px;
+}

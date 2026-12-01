@@ -846,3 +846,36 @@ a.equipe-cartao { display:block; color:inherit; text-decoration:none; cursor:poi
 a.equipe-cartao:focus-visible { outline:3px solid #895014; outline-offset:4px; }
 .equipe-linkedin { display:inline-block; margin-top:10px; font-size:13px; font-weight:600; color:#895014; }
 a.equipe-cartao:hover .equipe-linkedin { text-decoration:underline; }
+
+
+/* ==========================================
+   SOBRE — INTERFACE REAL DO APLICATIVO
+========================================== */
+
+.sobre-navbar-real {
+  width: 100%;
+  max-width: 680px;
+  margin: 32px auto 0;
+}
+
+/* Mantém o print proporcional */
+.sobre-navbar-real img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+  .sobre-navbar-real {
+    max-width: 100%;
+    margin-top: 24px;
+  }
+
+  .sobre-navbar-real img {
+    border-radius: 10px;
+  }
+}

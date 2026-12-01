@@ -33,7 +33,7 @@
 
 /* Moldura e tela do telefone */
 .gc-demo__aparelho {
-  width: clamp(270px, 24vw, 345px);
+  width: clamp(257px, 22.8vw, 328px); /* ~8% menor no desktop */
   aspect-ratio: 9 / 19;
   position: relative;
   border: 7px solid #1b1b1b;
@@ -188,9 +188,9 @@
   .gc-demo__explicacao h2 { font-size: clamp(30px, 7vw, 40px); margin: 15px 0; }
   .gc-demo__explicacao p { font-size: 15px; }
   .gc-demo__etiquetas { justify-content: center; margin: 17px 0; }
-  .gc-demo__aparelho { width: min(100%, 300px); }
+  .gc-demo__aparelho { width: min(100%, 290px); }
 }
-@media (max-width: 390px) { .gc-demo__aparelho { width: min(100%, 280px); } }
+@media (max-width: 390px) { .gc-demo__aparelho { width: min(100%, 272px); } }
 @media (prefers-reduced-motion: reduce) { .gc-demo__explicacao, .gc-demo__aparelho, .gc-demo--iniciada .gc-demo__aparelho { animation: none; } }
 
 

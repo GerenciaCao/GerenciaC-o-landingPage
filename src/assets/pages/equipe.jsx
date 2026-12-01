@@ -1,143 +1,250 @@
 
-import "./pages.css";
+import { useState } from "react";
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaUser,
+} from "react-icons/fa";
 
+import "./equipe-vitrine.css";
 
-// Lista dos integrantes do GerenciaCÃO.
-// A propriedade "foto" informa o caminho da imagem de cada pessoa.
-//
-// As imagens devem estar dentro de public/images.
-// Ajuste os nomes abaixo conforme os arquivos que você salvou.
+/* ==========================================
+   INTEGRANTES DO GERENCIACÃO
+========================================== */
 
+// Preencha os links individuais do GitHub e LinkedIn.
+// Mantenha os nomes dos arquivos iguais aos da pasta public/images.
 const integrantes = [
   {
     nome: "Lucas Torino",
-    linkedin: "https://www.linkedin.com/in/lucas-torino-91844843a/",
-    funcao: "P.O. / Dados",
+    funcao: "Product Owner e Dados",
     foto: "/images/Torino.png",
+    github: "https://github.com/zerowavez",
+    linkedin: "https://www.linkedin.com/in/lucas-torino-91844843a/",
   },
   {
-    nome: "Giovanna Fernandes",
-    linkedin: "https://www.linkedin.com/in/giovanna-fernandes-san/",
-    funcao: "Scrum Master / Marketing",
+    nome: "Giovanna",
+    funcao: "Scrum Master e Marketing",
     foto: "/images/giovanna.jpg",
+    github: "https://github.com/gigis-fer",
+    linkedin: "https://www.linkedin.com/in/giovanna-fernandes-san?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
   {
-    nome: "Nikolas De Paula",
-    linkedin: "https://www.linkedin.com/in/nikolaspsousa/",
-    funcao: "Documentação / Finanças",
+    nome: "Nikolas",
+    funcao: "Documentação e Finanças",
     foto: "/images/nikolas.png",
+    github: "https://github.com/Nikolas-d-P-Sousa",
+    linkedin: "https://www.linkedin.com/in/nikolaspsousa/",
   },
   {
-    nome: "Emilly Keury",
-    linkedin: "https://www.linkedin.com/in/emilly-coelho-458857390/",
-    funcao: "Desenvolvimento / IA",
-    foto: "/images/emilly.png",
-  },
-  {
-    nome: "Gustavo Felipe",
-    linkedin: "https://www.linkedin.com/in/gustavo-felipe10/",
-    funcao: "Desenvolvimento / Vendas",
+    nome: "Gustavo",
+    funcao: "Desenvolvimento e Vendas",
     foto: "/images/gusta.png",
+    github: "https://github.com/GustavoFelip",
+    linkedin: "https://www.linkedin.com/in/gustavo-felipe10/",
   },
+{
+    nome: "Emilly",
+    funcao: "Desenvolvimento e IA",
+    foto: "/images/emilly.png",
+    github: "https://github.com/emyy-coelho",
+    linkedin: "https://www.linkedin.com/in/emilly-coelho-458857390/",
+  },
+
   {
-    nome: "Max Arthur",
-    linkedin: "https://www.linkedin.com/in/maxarthur/",
-    funcao: "Desenvolvimento / Marketing",
+    nome: "Max",
+    funcao: "Desenvolvimento e Marketing",
     foto: "/images/max.jpeg",
+    github: "https://github.com/Thurtuguita",
+    linkedin: "https://www.linkedin.com/in/maxarthur",
   },
   {
-    nome: "Pedro Henrique",
-    linkedin: "https://www.linkedin.com/in/p3dru/",
-    funcao: "Desenvolvimento / IA",
+    nome: "Pedro",
+    funcao: "Desenvolvimento e IA",
     foto: "/images/pedro.jpg",
+    github: "https://github.com/PedroHenrique5888",
+    linkedin: "https://www.linkedin.com/in/p3dru/",
   },
   {
-    nome: "Thales Alexandre",
-    linkedin: "https://www.linkedin.com/in/thalesascarvalho/",
-    funcao: "Desenvolvimento / Marketing",
+    nome: "Thales",
+    funcao: "Integrante do projeto",
     foto: "/images/thales.jpg",
+    github: "https://github.com/ThalesCarvalho134",
+    linkedin: "https://www.linkedin.com/in/thalesascarvalho/",
   },
 ];
 
-// Componente reutilizável que representa um integrante.
-// Recebe as informações do objeto pela propriedade pessoa.
-function CartaoIntegrante({ pessoa }) {
+/* ==========================================
+   FOTO INDIVIDUAL
+========================================== */
 
-  // Cria as iniciais do nome para usar na ausência da foto.
-  const iniciais = pessoa.nome
-    .split(" ")
-    .slice(0, 2)
-    .map((parte) => parte[0])
-    .join("");
+function FotoIntegrante({ integrante }) {
+  const [erroImagem, setErroImagem] = useState(false);
+
+  // Se não houver fotografia, exibe um avatar provisório.
+  if (!integrante.foto || erroImagem) {
+    return (
+      <div className="equipe-vitrine-avatar equipe-vitrine-sem-foto">
+        <FaUser aria-hidden="true" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      className="equipe-vitrine-avatar"
+      src={integrante.foto}
+      alt={`Foto de ${integrante.nome}`}
+      loading="lazy"
+      onError={() => setErroImagem(true)}
+    />
+  );
+}
+
+/* ==========================================
+   LINKS PROFISSIONAIS
+========================================== */
+
+function LinkProfissional({ url, nome, Icone, pessoa }) {
+  // Exibe um ícone desativado enquanto o link não for informado.
+  if (!url) {
+    return (
+      <span
+        className="equipe-vitrine-rede equipe-vitrine-rede-inativa"
+        title={`${nome} de ${pessoa}: link em breve`}
+        aria-label={`${nome} de ${pessoa}: link em breve`}
+      >
+        <Icone aria-hidden="true" />
+      </span>
+    );
+  }
 
   return (
     <a
-      className="equipe-cartao"
-      href={pessoa.linkedin}
+      href={url}
+      className="equipe-vitrine-rede"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`LinkedIn de ${pessoa.nome} (abre em nova aba)`}
+      aria-label={`Acessar ${nome} de ${pessoa}`}
+      title={`${nome} de ${pessoa}`}
     >
-
-      {/* Fotografia ou iniciais do integrante. */}
-      <div className="equipe-foto">
-        {pessoa.foto ? (
-          <img src={pessoa.foto} alt={pessoa.nome} />
-        ) : (
-          <span>{iniciais}</span>
-        )}
-      </div>
-
-      {/* Nome e função do integrante. */}
-      <div className="equipe-dados">
-        <h2>{pessoa.nome}</h2>
-        <p>{pessoa.funcao}</p>
-        <span className="equipe-linkedin">Ver LinkedIn</span>
-      </div>
+      <Icone aria-hidden="true" />
     </a>
   );
 }
 
-// Página completa de apresentação da equipe.
-function Equipe() {
+/* ==========================================
+   CARD DE CADA INTEGRANTE
+========================================== */
+
+function CardIntegrante({ integrante }) {
   return (
-    <main className="equipe-pagina">
+    <article className="equipe-vitrine-card">
 
-      {/* Apresentação da página. */}
-      <section className="equipe-cabecalho">
+      <FotoIntegrante integrante={integrante} />
 
-        <span className="pagina-etiqueta">
-          NOSSA EQUIPE
+      <div className="equipe-vitrine-dados">
+        <h3>{integrante.nome}</h3>
+
+        <p>{integrante.funcao}</p>
+
+        {/* Links de apresentação profissional */}
+        <div className="equipe-vitrine-redes">
+          <LinkProfissional
+            url={integrante.github}
+            nome="GitHub"
+            Icone={FaGithub}
+            pessoa={integrante.nome}
+          />
+
+          <LinkProfissional
+            url={integrante.linkedin}
+            nome="LinkedIn"
+            Icone={FaLinkedinIn}
+            pessoa={integrante.nome}
+          />
+        </div>
+      </div>
+
+    </article>
+  );
+}
+
+/* ==========================================
+   PÁGINA EQUIPE
+========================================== */
+
+export default function Equipe() {
+  const [fotoGrupoDisponivel, setFotoGrupoDisponivel] =
+    useState(true);
+
+  return (
+    <main className="equipe-vitrine">
+
+      {/* Apresentação inicial */}
+      <section className="equipe-vitrine-abertura">
+
+        <span className="equipe-vitrine-etiqueta">
+          EQUIPE 3 • INSTITUTO PROA
         </span>
 
-        <h1>
-          Conheça quem está por trás do
-          <span> GerenciaCÃO</span>
-        </h1>
+        <h1>Conheça nossa equipe</h1>
 
         <p>
-          Uma equipe de estudantes que uniu tecnologia,
-          organização e criatividade para desenvolver
-          uma solução voltada aos abrigos de animais.
+          Conheça as pessoas que uniram tecnologia,
+          criatividade e propósito para desenvolver
+          o GerenciaCÃO.
         </p>
+
+        {/* Fotografia oficial do grupo */}
+        <div className="equipe-vitrine-foto-moldura">
+          <div className="equipe-vitrine-foto-grupo">
+
+            {fotoGrupoDisponivel ? (
+              <img
+                src="dist/images/equipe-grupo.jpg"
+                alt="Equipe do projeto GerenciaCÃO reunida"
+                onError={() => setFotoGrupoDisponivel(false)}
+              />
+            ) : (
+              <div className="equipe-vitrine-foto-placeholder">
+                <span>🐾</span>
+                <p>Foto oficial da equipe</p>
+              </div>
+            )}
+
+          </div>
+        </div>
+
       </section>
 
-      {/* Gera automaticamente um cartão por integrante. */}
-      <section
-        className="equipe-grade"
-        aria-label="Integrantes da equipe"
-      >
-        {integrantes.map((pessoa) => (
-          <CartaoIntegrante
-            key={pessoa.nome}
-            pessoa={pessoa}
-          />
-        ))}
+      {/* Apresentação individual dos integrantes */}
+      <section className="equipe-vitrine-integrantes">
+
+        <div className="equipe-vitrine-titulo">
+          <span className="equipe-vitrine-etiqueta">
+            QUEM FAZ ACONTECER
+          </span>
+
+          <h2>As pessoas por trás do projeto</h2>
+
+          <p>
+            Conheça os integrantes e suas áreas
+            de atuação no GerenciaCÃO.
+          </p>
+        </div>
+
+        <div className="equipe-vitrine-grid">
+          {integrantes.map((integrante) => (
+            <CardIntegrante
+              key={integrante.nome}
+              integrante={integrante}
+            />
+          ))}
+        </div>
+
       </section>
 
     </main>
   );
 }
-
-// Exporta a página para ser utilizada no App.jsx.
-export default Equipe;

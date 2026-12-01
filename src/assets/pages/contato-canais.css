@@ -1,0 +1,316 @@
+
+/* ==========================================
+   GERENCIACÃO — CANAIS DE CONTATO
+   Gmail e WhatsApp
+========================================== */
+
+/* ==========================================
+   CARDS DE CONTATO
+========================================== */
+
+/* Organiza Gmail e WhatsApp lado a lado */
+.contato-canais {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  width: 100%;
+  margin: 24px 0;
+}
+
+/* Card individual */
+.contato-canal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 20px;
+  box-sizing: border-box;
+
+  background-color: #fff8ef;
+  border: 1px solid #f1d8b8;
+  border-radius: 16px;
+
+  color: #753c1d;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+a.contato-canal:hover {
+  border-color: #ef8e19;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(117, 60, 29, 0.08);
+}
+
+/* Acessibilidade para navegação pelo teclado */
+a.contato-canal:focus-visible {
+  outline: 3px solid #ef8e19;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ÍCONES DE CONTATO
+========================================== */
+
+/* Quadrados arredondados */
+.contato-canal-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 13px;
+}
+
+/* Tamanho dos ícones */
+.contato-canal-icone svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+
+/* Quadradinho branco do Gmail */
+.contato-canal-icone.gmail {
+  width: 50px;
+  height: 50px;
+  background-color: #ffffff;
+  border: 1px solid #f1e5d6;
+  border-radius: 13px;
+  box-sizing: border-box;
+}
+
+/* Logo original do Gmail */
+.contato-gmail-imagem {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+
+
+/* WhatsApp: a imagem já tem seu próprio fundo */
+.contato-canal-icone.whatsapp {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+/* Imagem personalizada do WhatsApp */
+.contato-canal-icone.whatsapp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* ==========================================
+   TEXTOS DOS CARDS
+========================================== */
+
+/* Nome do canal */
+.contato-canal strong {
+  color: #753c1d;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Descrição e endereço */
+.contato-canal-descricao {
+  color: #765b47;
+  font-size: 13px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Card sem número configurado */
+.contato-canal-inativo {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* ==========================================
+   WHATSAPP ABAIXO DO FORMULÁRIO
+========================================== */
+
+/* Container da segunda opção de contato */
+.contato-whatsapp-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* Texto "ou" */
+.contato-ou {
+  color: #867263;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Botão do WhatsApp */
+.contato-botao-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  box-sizing: border-box;
+
+  background-color: #248c55;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Ícone dentro do botão */
+.contato-botao-whatsapp svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+/* Efeito ao passar o mouse */
+a.contato-botao-whatsapp:hover {
+  background-color: #176d40;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Acessibilidade */
+a.contato-botao-whatsapp:focus-visible {
+  outline: 3px solid #753c1d;
+  outline-offset: 3px;
+}
+
+/* Enquanto o número não estiver configurado */
+.contato-botao-whatsapp.desativado {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLETS
+========================================== */
+
+@media (max-width: 768px) {
+  .contato-canais {
+    gap: 12px;
+  }
+
+  .contato-canal {
+    padding: 16px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Mantém dois cards lado a lado */
+  .contato-canais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .contato-canal {
+    padding: 14px;
+    gap: 9px;
+    border-radius: 13px;
+  }
+
+  /* Ícones proporcionais */
+  .contato-canal-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .contato-canal-icone svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contato-canal strong {
+    font-size: 15px;
+  }
+
+  .contato-canal-descricao {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* Botão confortável para toque */
+  .contato-botao-whatsapp {
+    min-height: 52px;
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   CELULARES MUITO PEQUENOS
+========================================== */
+
+@media (max-width: 340px) {
+
+  /* Empilha os cards quando não houver espaço */
+  .contato-canais {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contato-canal {
+    padding: 16px;
+  }
+}
+
+/* ==========================================
+   ACESSIBILIDADE — ANIMAÇÕES
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .contato-canal,
+  .contato-botao-whatsapp {
+    transition: none;
+  }
+}
