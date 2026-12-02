@@ -83,7 +83,7 @@
 
   /* Evita que a regra mobile reamplie o telefone de 290px para 350px. */
   .gc-demo .gc-demo__aparelho {
-    width: min(100%, 300px);
+    width: min(100%, 290px);
   }
 
   .gc-demo__inner {
@@ -128,6 +128,6 @@
 /* Em telas bem estreitas, o aparelho acompanha a largura disponível. */
 @media (max-width: 390px) {
   .gc-demo .gc-demo__aparelho {
-    width: min(100%, 281px);
+    width: min(100%, 272px);
   }
 }

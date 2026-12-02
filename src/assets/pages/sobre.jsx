@@ -419,7 +419,7 @@ export default function Sobre({ onVerFuncionalidades }) {
           <div className="sobre-gc-navbar">
 
             <img
-              src="dist/images/navbar.png"
+              src="/images/navbar.png"
               alt="Barra de navegação do GerenciaCÃO com Início, Loja, Animais, Finanças e Agenda"
               loading="lazy"
             />

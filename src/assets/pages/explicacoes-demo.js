@@ -21,13 +21,13 @@ const textos = {
     "Finanças", "Acompanhe o que o abrigo recebe e onde gasta.",
     "Doações e despesas fazem parte da rotina de quem mantém um abrigo. O resumo mensal reúne as entradas em dinheiro, os gastos e o resultado do período, enquanto a lista permite consultar cada movimentação.",
     "As contribuições em produtos também aparecem no histórico, com sua quantidade e unidade. Os relatórios distribuem os valores por semana para ajudar a acompanhar como os recursos foram usados ao longo do mês.",
-    "Em novembro de 2026, abra Ver todas para encontrar os 20 kg de ração recebidos. Em Ver relatórios, consulte a evolução semanal."
+    "Abra Ver histórico para escolher mês e ano. Em Ver relatórios, consulte a evolução dos recursos por faixa de dias."
   ],
   agenda: [
     "Agenda", "Vacinas, visitas e serviços com dia e hora definidos.",
     "A agenda organiza os compromissos do abrigo e distingue visitas, cuidados e serviços por cores. Cada registro pode reunir data, horário, local, observações e o bichinho relacionado.",
-    "Ao selecionar um dia, você consulta o que foi planejado para aquela data. Ver todos reúne os compromissos do mês, e os detalhes permitem seguir até a ficha do animal.",
-    "Vá até 4 de dezembro de 2026 e abra Vacinação da Lua para conhecer esse caminho."
+    "Ao selecionar um dia, você consulta o que foi planejado para aquela data. Ver mês reúne os compromissos do mês, e os detalhes permitem seguir até a ficha do animal.",
+    "Toque em Ver mês e abra um compromisso. Experimente Reagendar para mudar o dia e o horário nesta visita."
   ],
   evento: [
     "Detalhes do compromisso", "Da agenda até a ficha de quem vai receber o cuidado.",
@@ -68,7 +68,7 @@ const textos = {
   abrigo: [
     "Meu abrigo", "Conheça a capacidade e a equipe do espaço que acolhe.",
     "A página apresenta o Abrigo Esperança e reúne seus dados de ocupação. O cálculo considera os animais atualmente acolhidos e a capacidade cadastrada para mostrar as vagas disponíveis.",
-    "Neste exemplo, são três animais no abrigo, um adotado e 57 vagas disponíveis, dentro de uma capacidade total de 60. O acesso à equipe fica junto dessas informações.",
+    "A capacidade de exemplo é de 60 animais. Os números acompanham as fichas e as situações que você altera durante esta visita. O acesso à equipe fica junto dessas informações.",
     "Toque em Ver equipe do abrigo para consultar os integrantes e suas funções."
   ],
   equipe: [
@@ -91,9 +91,9 @@ const textos = {
   ],
   "nova-ficha": [
     "Cadastrar bichinho", "O acolhimento começa pelo registro do animal.",
-    "O cadastro reúne a identificação do bichinho, sua espécie, idade, situação e as informações disponíveis sobre saúde e comportamento.",
+    "O cadastro reúne identificação, espécie, idade, situação, saúde e comportamento. Os campos seguem o formulário Kotlin; os dados ficam apenas na memória desta demonstração.",
     "Esses dados formam a ficha que a equipe consulta durante os cuidados, a divulgação e o acompanhamento da adoção.",
-    "Consulte os campos desta prévia e use Cancelar para voltar à tela anterior."
+    "Preencha com dados fictícios e toque em Salvar ficha. A ficha aparecerá apenas nesta visita."
   ],
   doacao: [
     "Registrar doação", "Cada contribuição tem seu lugar no histórico.",
@@ -105,7 +105,7 @@ const textos = {
     "Registrar despesa", "Registre os gastos que sustentam os cuidados.",
     "Alimentação, materiais e atendimentos fazem parte das despesas do abrigo. O formulário reúne descrição, valor, data e observações para organizar esse acompanhamento.",
     "No aplicativo, os registros compõem as saídas do histórico financeiro e o resultado do mês.",
-    "Consulte a prévia do formulário e volte às Finanças para explorar as despesas de exemplo."
+    "Registre um valor fictício e confira o lançamento no histórico desta visita."
   ],
   "novo-compromisso": [
     "Novo compromisso", "Prepare o próximo cuidado com as informações necessárias.",
@@ -127,6 +127,10 @@ const textos = {
   ]
 };
 
+Object.assign(textos,{
+  "historico-financeiro":["Histórico financeiro","Consulte os lançamentos de cada período.","O resumo financeiro abre uma tela própria de histórico, com seleção de mês e ano e filtros por doações ou despesas.","A visibilidade dos valores é compartilhada com a aba Finanças.","Escolha um mês e filtre por Doações ou Despesas."],
+  relatorios:["Relatórios","Veja como os recursos se distribuem no mês.","A tela reúne entradas, saídas, resultado e barras por faixas de dias, seguindo TelaRelatorios.kt.","Produtos recebidos são apresentados com quantidade, separados dos valores em reais.","Alterne entre Mensal e Semanal e escolha uma faixa de dias."],
+});
 const topicos = {
   "inicio": [
     "Atalhos para cadastrar animais e registrar doações e despesas.",
@@ -235,8 +239,8 @@ const topicos = {
 };
 
 export function explicacaoDaTela(tela, aba) {
-  const chave = tela.startsWith("adocao-") ? "adocoes" : tela;
+  const chave = tela.startsWith("adocao-") ? "adocoes" : ({"editar-ficha":"nova-ficha",reagendar:"novo-compromisso",convite:"equipe","historico-financeiro":"historico-financeiro"}[tela]||tela);
   const [secao, titulo, descricao, contexto, explorar] = textos[chave] || textos[aba];
-  return { secao, titulo, descricao, contexto, explorar, topicos: topicos[chave] || topicos[aba] };
+  return { secao, titulo, descricao, contexto, explorar, topicos: topicos[chave] || topicos[aba] || [] };
 }
 

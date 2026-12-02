@@ -184,3 +184,24 @@
 .app-postagem strong { top:31%; font-size:21px; max-height:20%; overflow:hidden; }
 .app-postagem p { top:51%; font-size:12px; line-height:1.24; max-height:32%; overflow:hidden; white-space:pre-line; }
 .app-postagem small { top:87%; }.app-campo textarea { border:1px solid var(--linha); border-radius:12px; padding:10px; font:inherit; resize:vertical; }
+
+/* Prévia interativa dos formulários Compose, com a mesma escala das telas. */
+.app-aviso-demo { border:1px solid var(--linha); border-radius:13px; background:#fff1cf; padding:12px; font-size:13px; }
+.app-foto-exemplo { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:140px; border-radius:18px; background:#ffefc5; font-size:14px; }
+.app-foto-exemplo img { width:42px; height:42px; }
+.app-preferencia { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--linha); font-size:14px; }
+.app-preferencia input { width:20px; height:20px; accent-color:var(--cafe); flex-shrink:0; }
+.app-campo input[type="range"] { accent-color:var(--cafe); padding:0; }
+.app-pagina input:focus-visible,.app-pagina select:focus-visible,.app-pagina textarea:focus-visible { outline:2px solid var(--cafe); outline-offset:2px; }
+.gc-demo__screen[data-tema="Escuro"] { --papel:#271e18; --texto:#fff1df; --cafe:#ffd08a; --linha:#645044; --topo:#50341e; --ouro:#ffc14a; }
+.gc-demo__screen[data-tema="Escuro"][data-cor="azul"] { --topo:#234b64; }
+.gc-demo__screen[data-tema="Escuro"] :is(.app-cartao,.app-produto,.app-calendario,.app-busca,.app-campo input,.app-campo textarea,.app-campo select,.app-atalhos button,.app-semana button,.app-chips button,.gc-android__compromisso) { background:#372a21; color:var(--texto); border-color:var(--linha); }
+.gc-demo__screen[data-tema="Escuro"] :is(.app-aviso-demo,.app-foto-exemplo,.app-secundario,.app-historico,.app-atalhos-perfil button) { background:#503d2a; color:var(--texto); }
+.gc-demo__screen[data-tema="Escuro"] :is(.app-item small,.app-produto small,.app-faixa small,.app-saldo small) { color:#d5c4b6; }
+.gc-demo__screen[data-tema="Escuro"] .gc-demo__nav-app,.gc-demo__screen[data-tema="Escuro"] .gc-demo__barra-gesto { background:#372a21; }
+.gc-demo__screen[data-tema="Escuro"] .app-anel { background:radial-gradient(closest-side, #372a21 78%, transparent 80%),conic-gradient(#ffb21c var(--ocupado),#645044 0); }
+.gc-demo__screen[data-tema="Escuro"] .app-calendario button[aria-pressed="true"],.gc-demo__screen[data-tema="Escuro"] .app-semana button[aria-pressed="true"] { background:#ffb21c; color:#38291f; }
+.gc-demo__screen[data-texto="Ampliado"] .app-pagina { font-size:18px; }
+.gc-demo__screen[data-texto="Ampliado"] .app-pagina :is(p,button,label,small) { font-size:16px; }
+.app-pagina :is(input,select,textarea) { max-width:100%; }
+.app-mes button { flex-shrink:0; }.app-mes button:last-child { width:auto; }

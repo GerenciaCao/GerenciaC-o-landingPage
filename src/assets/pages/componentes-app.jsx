@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
+import { useSessaoDemo } from "./sessao-contexto";
 import { fotos } from "./dados-app";
 
 export function Titulo({ children, voltar, acao, aoClicar }){
@@ -77,8 +78,11 @@ export function Carrossel({ slides, rotulo, intervalo=2500, permitirPausa=false 
 }
 
 export function CartaoEvento({ evento, abrir }){
-  return <button className="app-cartao app-item" onClick={abrir}>
-    <img className="app-avatar" src={fotos+(evento.pet==="lua"?"gato1":"dog1")+".png"} alt="" />
-    <span><strong>{evento.nome}</strong><small>{evento.hora} · {evento.tipo}</small></span><b>›</b>
+  const {animais}=useSessaoDemo();
+  const pet=animais.find(a=>a.id===evento.pet);
+  const cores={Visitas:"#f2c94c",Cuidados:"#a6cf72",Serviços:"#80cdf8"};
+  return <button className="app-cartao app-item app-evento-fiel" onClick={abrir} style={{"--cor-tipo":cores[evento.tipo]}}>
+    <i aria-hidden="true"/>{pet?.imagem?<img className="app-avatar" src={pet.imagem} alt=""/>:<span className="app-inicial">{pet?.nome?.[0]||"•"}</span>}
+    <span><strong>{evento.nome}</strong><small>{new Date(evento.data+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"})} · {evento.hora} · {evento.tipo}</small></span><b aria-hidden="true">›</b>
   </button>;
 }

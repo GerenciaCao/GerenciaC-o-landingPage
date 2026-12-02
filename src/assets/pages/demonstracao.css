@@ -33,7 +33,7 @@
 
 /* Moldura e tela do telefone */
 .gc-demo__aparelho {
-  width: clamp(257px, 22.8vw, 328px); /* ~8% menor no desktop */
+  width: clamp(252px, 22vw, 318px); /* ~8% menor no desktop */
   aspect-ratio: 9 / 19;
   position: relative;
   border: 7px solid #1b1b1b;

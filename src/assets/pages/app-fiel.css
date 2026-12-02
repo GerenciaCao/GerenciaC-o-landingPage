@@ -1,0 +1,156 @@
+/* Medidas e cores das telas ativas de GerenciaCaogusta (Jetpack Compose). */
+.gc-demo__screen { --texto:#38291f; --cafe:#783e19; --linha:#eadfd2; --ouro:#ffb414; overflow:clip; }
+.app-pagina,.app-acesso,.app-painel { font-family:Roboto,Arial,sans-serif; }
+.app-pagina { padding:22px 22px 28px; }
+.app-pagina h2 { font-size:30px; line-height:34px; }
+.app-titulo { margin-bottom:28px; gap:8px; }
+.app-titulo .app-pilula { background:#432818; color:white; font-size:15px; font-weight:700; min-height:48px; padding:12px 17px; }
+.app-titulo .app-voltar,.app-voltar-ficha { color:var(--cafe); border:1px solid var(--linha); border-radius:50%; width:40px; height:40px; min-width:40px; padding:0; background:transparent; font-size:30px; }
+.app-pagina button:active { transform:scale(.98); }
+.app-busca input { color:var(--texto); outline-offset:0; }
+.app-busca .app-filtro { font-size:19px; }
+.app-pagina .app-marrom,.app-painel .app-marrom { background:#432818; color:white; }
+.app-excluir { display:block; width:100%; padding:15px!important; color:#a23a32!important; margin:12px 0; }
+.app-pagina p,.app-painel p { overflow-wrap:anywhere; }
+.app-pagina .app-foto-exemplo { width:100%; aspect-ratio:4/3; border:1px solid var(--linha); min-height:0; background:#96d7f4; padding:0; overflow:hidden; }
+.app-foto-exemplo img.app-foto-formulario { width:100%; height:100%; object-fit:contain; }
+.app-foto-opcao img { display:block; width:100%; height:100px; object-fit:contain; border-radius:12px; background:#ffefc5; }
+.app-linha>h3 { margin:0; }
+.app-titulo h2 { overflow-wrap:anywhere; }
+.app-opcoes-filtro { display:flex; flex-direction:column; gap:3px; }
+.app-opcoes-filtro button { text-align:left; padding:13px; border-radius:10px; }
+.app-opcoes-filtro button[aria-pressed="true"] { background:#ffefc5; }
+
+/* Início: carrossel, ações de 70 dp, dias em cápsulas e ocupação sem cartão. */
+.app-inicio-fiel { padding-left:20px; padding-right:20px; }
+.app-inicio-fiel h3 { font-size:18px; }
+.app-inicio-fiel .app-carrossel .app-banner-img,.app-banner-home { width:100%; }
+.app-banner-home,.app-carrossel .app-banner-img img { height:auto; aspect-ratio:372/154; }
+.app-banner-home { padding:8px 0 8px 12px; align-items:stretch; background:#ffae43; }
+.app-banner-home>div { flex:0 0 60%; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding-right:4px; }
+.app-banner-home strong { font-size:20px; line-height:20px; font-weight:800; padding-top:7px; color:#175a91; }
+.app-banner-home img { width:40%; height:100%; align-self:flex-end; object-fit:contain; object-position:bottom right; }
+.app-banner-home button { border-radius:12px; padding:6px 15px; min-height:48px; font-size:15px; font-weight:700; margin-top:7px; background:#00a9f4; color:#fffcf7; }
+.app-pontos { min-height:48px; }
+.app-pontos button { width:40px; height:40px; }
+.app-pontos button.app-pausa { width:36px; }
+.app-inicio-fiel .app-carrossel+h3 { margin-top:22px; margin-bottom:12px; }
+.app-atalhos { gap:10px; padding-bottom:2px; }
+.app-atalhos button { flex:0 0 47%; min-width:142px; max-width:166px; min-height:70px; padding:12px 10px; justify-content:flex-start; gap:9px; border-radius:17px; border:1px solid #4328182e; background:#432818; color:#fffcf7; box-shadow:0 1px 2px #43281820; font-size:15px; line-height:16px; font-weight:700; text-align:left; }
+.app-atalhos img { width:34px; height:34px; padding:7px; object-fit:contain; filter:brightness(0) invert(1); }
+.app-semana { gap:6px; }
+.app-semana button { flex:0 0 48px; min-height:76px; padding:12px 0; border-radius:24px; }
+.app-semana b { font-size:19px; margin-bottom:8px; }
+.app-semana small { font-size:11px; }
+.app-semana button[data-evento="true"] { background:#ffc5c5; }
+.app-semana button[data-hoje="true"] { border-color:#ffae49; }
+.app-semana button[aria-pressed="true"] { background:#ffae49; }
+.app-pagina .app-ocupacao-home { border:0; background:transparent; border-radius:0; padding:0; margin:22px 0; }
+.app-ocupacao { gap:20px; }
+.app-anel { flex-basis:112px; height:112px; background:radial-gradient(closest-side,var(--papel) 81%,transparent 83%),conic-gradient(#43864a var(--ocupado),#d8e9f5 0); }
+.app-anel b { font-size:26px; color:#43864a; }
+.app-ocupacao dl div { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; position:relative; padding:0 0 0 19px; margin:12px 0; gap:2px; }
+.app-ocupacao dl div::before { content:""; position:absolute; width:10px; height:10px; border-radius:50%; left:0; top:calc(50% - 5px); background:#2684c7; }
+.app-ocupacao dl div:nth-child(2)::before { background:#c84f5e; }
+.app-ocupacao dl div:nth-child(3)::before { background:#43864a; }
+.app-ocupacao dt { font-size:13px; }
+.app-ocupacao dd { font-size:23px; font-weight:700; color:#2684c7; text-align:left; }
+.app-ocupacao dl div:nth-child(2) dd { color:#c84f5e; }.app-ocupacao dl div:nth-child(3) dd { color:#43864a; }
+
+/* Animais: filtros dedicados, contador abaixo do título e arquivo à direita. */
+.app-filtros-especie { margin:12px 0 16px; gap:8px; }
+.app-filtros-especie button { min-height:48px; padding:10px 17px; font-size:14px; font-weight:500; border:1px solid var(--linha); background:white; }
+.app-filtros-especie button[aria-pressed="true"] { background:#ffefc5; border-color:#ffefc5; font-weight:700; }
+.app-fichas-titulo { margin:16px 0 12px; }
+.app-fichas-titulo h3 { font-size:18px; margin-bottom:4px; }
+.app-fichas-titulo small { color:#783e19; }
+.app-fichas-titulo .app-arquivo { max-width:none; min-height:40px; padding:8px 12px; font-size:12px; border:1px solid var(--linha); border-radius:20px; background:white; }
+.app-arquivo span { font-size:17px; vertical-align:-1px; }
+.app-pagina .app-animal { padding:14px; min-height:100px; gap:14px; border-radius:20px; box-shadow:0 1px 2px #38291f16; }
+.app-animal .app-avatar,.app-animal .app-inicial { width:55px; height:55px; }
+.app-animal>span:nth-child(2) { padding-right:2px; }
+.app-animal strong { font-size:18px; line-height:22px; }
+.app-animal .app-situacao { position:relative; margin-top:0; align-self:center; font-size:10px; padding:5px 8px; font-weight:500; }
+.app-situacao::before { content:"● "; font-size:9px; }
+.app-situacao { background:#bceb83; }
+.app-situacao[data-situacao="Visita marcada"] { background:#ffde83; }
+.app-situacao[data-situacao="Em tratamento"] { background:#ffc48c; }
+.app-situacao[data-situacao="Adotado"] { background:#ffb0b0; }
+.app-ficha-fiel .app-voltar-ficha { margin-bottom:12px; }
+.app-foto-ficha { border-radius:20px; position:relative; background:#96d7f4; }
+.app-foto-ficha .app-editar-foto { position:absolute; right:8px; bottom:8px; width:42px; height:42px; background:#783e19; color:white; border-radius:50%; font-size:24px; }
+.app-nome-ficha { margin:10px 0 0; padding-bottom:12px; border-bottom:1px solid var(--linha); gap:6px; }
+.app-nome-ficha h2 { flex:1; font-size:32px; }
+.app-nome-ficha .app-situacao { font-size:15px; font-weight:700; padding:9px 12px; align-self:center; }
+.app-nome-ficha .app-situacao::before { display:none; }
+.app-sexo { font-size:24px; color:#2684c7; }.app-sexo[data-sexo="Fêmea"] { color:#c84f5e; }
+.app-ficha-fiel>.app-cartao { margin-top:22px; padding:14px; border-radius:16px; }
+.app-ficha-fiel>h3 { margin-top:28px; font-size:20px; }
+.app-ficha-fiel>p { font-size:17px; line-height:25px; }
+.app-historico { border-radius:18px; padding:16px; font-size:16px; }
+.app-estatisticas-abrigo { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:20px 0; }
+.app-estatisticas-abrigo>div { padding:16px 5px; background:#ffefc5; border-radius:16px; text-align:center; }
+.app-estatisticas-abrigo strong { display:block; font-size:26px; }.app-estatisticas-abrigo small { display:block; }
+.app-equipe-mini { display:flex; overflow:auto; gap:14px; }.app-equipe-mini button { width:76px; flex-shrink:0; }.app-equipe-mini small { display:block; margin-top:6px; }.app-equipe-mini .app-inicial { margin:auto; width:48px; height:48px; }
+
+/* Agenda: legenda acima do período, pontos por tipo e cartões com faixa. */
+.app-agenda-fiel .app-titulo { margin-bottom:12px; flex-wrap:wrap; justify-content:space-between; }
+.app-agenda-fiel .app-titulo h2 { flex:initial; }
+.app-agenda-fiel .app-pilula { padding:8px 12px; font-size:16px; }
+.app-legenda-titulo { display:block; font-weight:600; color:#783e19; }
+.app-agenda-fiel .app-legenda { display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 8px; font-size:12px; }
+.app-agenda-fiel .app-legenda span::before { width:10px; height:10px; background:var(--cor-tipo); }
+.app-mes-fiel { display:flex; align-items:center; justify-content:space-between; margin:8px 0 10px; gap:8px; }
+.app-mes-fiel strong { flex:1; text-align:center; text-transform:capitalize; font-size:18px; }
+.app-mes-fiel button { width:48px; height:48px; flex-shrink:0; font-size:30px; padding:0; }
+.app-calendario { border-radius:18px; padding:10px 8px; gap:0; }
+.app-calendario>strong { height:28px; padding:5px 0; color:#255484; font-size:14px; }
+.app-calendario>button { width:100%; height:48px; margin:0; padding:0; border-radius:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px; }
+.app-calendario>button>span { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:15px; }
+.app-calendario>button[aria-pressed="true"] { background:transparent; }.app-calendario>button[aria-pressed="true"]>span { background:#ffae49; font-weight:700; }
+.app-calendario i { display:flex; align-items:center; justify-content:center; gap:3px; min-height:5px; }
+.app-calendario i b { width:5px; height:5px; border-radius:50%; }
+.app-agenda-lista-titulo { margin:20px 0 10px; align-items:center; }.app-agenda-lista-titulo h3 { font-size:20px; line-height:22px; }.app-agenda-lista-titulo button { white-space:nowrap; }
+.app-pagina .app-evento-fiel { min-height:78px; padding:12px; gap:8px; border-radius:20px; box-shadow:0 1px 2px #38291f16; }
+.app-evento-fiel>i { width:4px; height:48px; background:var(--cor-tipo); border-radius:4px; flex-shrink:0; }
+.app-evento-fiel .app-avatar,.app-evento-fiel .app-inicial { width:46px; height:46px; border-radius:14px; }
+.app-evento-fiel strong { font-size:16px; line-height:20px; }.app-evento-fiel small { font-size:11px; margin-top:4px; }
+
+/* Finanças: resumo empilhado e cinco lançamentos em um único cartão. */
+.app-financas-fiel .app-titulo { margin-bottom:12px; }
+.app-pagina .app-saldo { padding:18px; border-radius:22px; margin:12px 0 24px; }
+.app-saldo h3 { font-size:17px; }.app-saldo .app-linha { margin:0 0 8px; }.app-saldo .app-linha button { display:grid; place-items:center; width:48px; height:48px; }
+.app-saldo>strong { font-size:32px; white-space:nowrap; }.app-saldo>small { display:block; margin-top:8px; font-size:12px; }
+.app-resumo-linhas { border-top:1px solid var(--linha); margin-top:14px; padding-top:14px; display:flex; flex-direction:column; gap:12px; }
+.app-resumo-linhas>div { display:flex; justify-content:space-between; align-items:center; gap:8px; }.app-resumo-linhas b { font-size:14px; }.app-resumo-linhas small { display:block; font-size:11px; margin-top:3px; }.app-resumo-linhas strong { font-size:18px; white-space:nowrap; }
+.app-ver-historico { margin-top:12px; font-size:14px; font-weight:600; }
+.app-financas-fiel>.app-linha { margin:24px 0 8px; }.app-financas-fiel>.app-linha h3 { font-size:20px; }
+.app-financas-fiel .app-chips { margin:10px 0; }
+.app-movimentos-grupo { border:1px solid var(--linha); border-radius:20px; background:white; overflow:hidden; }
+.app-movimentos-grupo .app-mov { padding:14px; border-radius:0; margin:0; color:var(--texto); }.app-movimentos-grupo .app-mov+.app-mov { border-top:1px solid var(--linha); }
+.app-movimentos-grupo .app-mov strong { font-size:14px; line-height:18px; }.app-movimentos-grupo .app-mov small { font-size:11px; line-height:16px; margin-top:2px; }.app-movimentos-grupo .app-mov>b { max-width:42%; font-size:13px; white-space:nowrap; }
+.app-movimentos-grupo>p { padding:20px; }.app-relatorio-resumo { background:#e1f3e8!important; }
+.app-barra-relatorio { margin:8px 0; }.app-barra-relatorio>div { height:10px; background:#e8dfd4; margin-top:4px; }.app-barra-relatorio span { display:block; height:100%; }
+
+/* Loja: estabelecimentos com os mesmos recursos de imagem do aplicativo. */
+.app-loja-fiel { background:white; min-height:100%; }
+.app-ver-produto { font-size:11px!important; color:var(--cafe)!important; margin-top:8px!important; }
+.app-servicos-fiel { background:white; min-height:100%; padding:18px; }
+.app-servicos-fiel .app-titulo h2 { font-size:26px; line-height:30px; }
+.app-pagina .app-estabelecimento { border-radius:16px; padding:12px; }
+.app-estabelecimento img { width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0; }
+.app-estabelecimento strong { font-size:16px; line-height:20px; }.app-estabelecimento small { font-size:12px; line-height:17px; margin-top:4px; }
+.app-estabelecimento>button { display:block; background:#ff9f43; color:#493020; min-height:48px; width:100%; border-radius:10px; font-weight:700; margin-top:10px; }
+
+/* Perfil: ícones, blocos, edição em diálogo e assinatura do aplicativo. */
+.app-perfil-fiel .app-identidade { padding:18px; gap:16px; }.app-identidade>img { width:84px; height:84px; }.app-identidade h3 { font-size:21px; line-height:25px; }
+.app-atalhos-perfil button { min-height:110px; padding:14px; border-radius:18px; }.app-atalhos-perfil strong { display:block; margin-top:10px; font-size:15px; }.app-atalhos-perfil small { font-size:11px; }
+.app-icone-perfil { display:grid; place-items:center; width:40px; height:40px; background:#fff0c9; border-radius:12px; flex-shrink:0; color:#6b3919; }.app-grupo button:nth-child(2) .app-icone-perfil { background:#e1f3e8; }
+.app-grupo .app-cartao { padding:0; border-radius:18px; }.app-grupo button { min-height:70px; padding:12px; justify-content:flex-start; gap:12px; }.app-grupo button>span { flex:1; }.app-grupo button b { font-size:15px; }.app-grupo button small { font-size:12px; }
+.app-sair-perfil { display:flex!important; align-items:center; gap:14px; text-align:left; padding:16px!important; border-radius:18px!important; font-size:16px!important; }
+.app-pagina .app-assinatura { text-align:center; font-size:11px; color:#807165; margin-top:20px; }
+.app-postagem { border:0; background-size:100% 100%; background-position:center; }.app-postagem img.app-postagem-animal { object-fit:contain; filter:none; border-radius:12px; }
+.gc-demo__screen[data-tema="Escuro"] :is(.app-movimentos-grupo,.app-estabelecimento,.app-loja-fiel,.app-servicos-fiel) { background:#372a21; color:var(--texto); }
+.gc-demo__screen[data-tema="Escuro"] .app-ocupacao-home { background:transparent; }.gc-demo__screen[data-tema="Escuro"] .app-movimentos-grupo .app-mov { color:var(--texto); }
+.gc-demo__screen[data-tema="Escuro"] .app-calendario button[aria-pressed="true"] { background:transparent; color:var(--texto); }
+@media(prefers-reduced-motion:reduce) { .app-pagina button:active { transform:none; } }

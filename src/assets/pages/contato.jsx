@@ -1,7 +1,9 @@
 
 import "./pages.css";
 import "./contato-canais.css";
+import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 
 /* ==========================================
    INFORMAÇÕES DE CONTATO
@@ -22,6 +24,24 @@ const mensagemWhatsApp = encodeURIComponent(
 // Link direto para iniciar a conversa.
 const linkWhatsApp =
   `https://wa.me/${numeroWhatsApp}?text=${mensagemWhatsApp}`;
+
+/*
+ * Usa os arquivos personalizados da equipe quando disponíveis.
+ * Se eles não tiverem sido copiados para public/images, mostra um ícone alternativo.
+ */
+function IconeContato({ caminho, classe, Icone }) {
+  const [semImagem, setSemImagem] = useState(false);
+
+  if (semImagem) return <Icone aria-hidden="true" />;
+  return (
+    <img
+      src={caminho}
+      alt=""
+      className={classe}
+      onError={() => setSemImagem(true)}
+    />
+  );
+}
 
 /* ==========================================
    PÁGINA CONTATO — GERENCIACÃO
@@ -98,10 +118,10 @@ export default function Contato() {
 
             <span className="contato-canal-icone gmail">
              
-<img
-  src="dist/images/icongmail.png"
-  alt=""
-  className="contato-gmail-imagem"
+<IconeContato
+  caminho="/images/icongmail.png"
+  classe="contato-gmail-imagem"
+  Icone={SiGmail}
 />
 
             </span>
@@ -125,10 +145,10 @@ export default function Contato() {
 
             
 <span className="contato-canal-icone whatsapp">
-  <img
-    src="dist/images/iconwhatsapp.jpg"
-    alt=""
-    className="contato-whatsapp-imagem"
+  <IconeContato
+    caminho="/images/iconwhatsapp.jpg"
+    classe="contato-whatsapp-imagem"
+    Icone={FaWhatsapp}
   />
 </span>
 

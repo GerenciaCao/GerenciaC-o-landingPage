@@ -1,20 +1,30 @@
 // Registros iniciais de TelaDadosRestantes.kt e DadosDemontração.kt.
 export const fotos = "/images/demo/";
+export const titulosFormularios = {
+  "nova-ficha": "Cadastrar bichinho", "editar-ficha": "Editar ficha",
+  doacao: "Registrar doação", despesa: "Registrar despesa",
+  "novo-compromisso": "Novo compromisso", reagendar: "Reagendar",
+  dados: "Dados pessoais", convite: "Convidar membro",
+};
 export const moeda = centavos => (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export const normalizar = s => s.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
 export const inicioMes = data => new Date(data.getFullYear(), data.getMonth(), 1);
 export const diaLocal = data => [data.getFullYear(), String(data.getMonth()+1).padStart(2,"0"), String(data.getDate()).padStart(2,"0")].join("-");
 export const porExtenso = data => data.toLocaleString("pt-BR",{month:"long",year:"numeric"});
+// Datas relativas mantêm a prévia utilizável em qualquer apresentação.
+const hojeDemo = new Date();
+const diaDemo = deslocamento => diaLocal(new Date(hojeDemo.getFullYear(), hojeDemo.getMonth(), hojeDemo.getDate()+deslocamento));
+const mesDemo = diaLocal(inicioMes(hojeDemo)).slice(0,7);
 export const eventos = [
-  { id:"vacina", data:"2026-11-07", hora:"14:00", tipo:"Cuidados", nome:"Vacina da Lua", pet:"lua", local:"Clínica parceira", nota:"Levar a carteirinha de vacinação." },
-  { id:"visita", data:"2026-11-07", hora:"16:00", tipo:"Visitas", nome:"Visita ao Bento", pet:"bento" },
-  { id:"vacinacao", data:"2026-12-04", hora:"14:00", tipo:"Cuidados", nome:"Vacinação da Lua", pet:"lua", local:"Abrigo Esperança", nota:"Vacinação fictícia para demonstração do aplicativo." }
+  { id:"vacina", data:diaDemo(0), hora:"14:00", tipo:"Cuidados", nome:"Vacina da Lua", pet:"lua", local:"Clínica parceira", nota:"Levar a carteirinha de vacinação." },
+  { id:"visita", data:diaDemo(0), hora:"16:00", tipo:"Visitas", nome:"Visita ao Bento", pet:"bento" },
+  { id:"vacinacao", data:diaDemo(3), hora:"14:00", tipo:"Cuidados", nome:"Vacinação da Lua", pet:"lua", local:"Abrigo Esperança", nota:"Vacinação fictícia para demonstração do aplicativo." }
 ];
 const doacoes = [60000,80000,50000,90000], despesas = [30000,40000,32000,40000];
 export const lancamentos = ["03","10","17","24"].flatMap((dia, i) => [
   { dia, nome:"Doação", tipo:"Doações", centavos:doacoes[i], detalhe:"Dinheiro" },
   { dia, nome:"Despesa de ração", tipo:"Despesas", centavos:despesas[i], detalhe:"Outros" }
-]).concat({dia:"07",nome:"Ração recebida",tipo:"Doações",quantidade:"20 kg",detalhe:"Produtos"}).sort((a,b)=>b.dia.localeCompare(a.dia));
+]).concat({dia:"07",nome:"Ração recebida",tipo:"Doações",quantidade:"20 kg",detalhe:"Produtos"}).map(i=>({...i,data:mesDemo+"-"+i.dia})).sort((a,b)=>b.dia.localeCompare(a.dia));
 export const abrigos = [
   ["ongpatasunidas","Patas Unidas","São Paulo","Vila Esperança",18,30,2.4,"Ana, Pedro, Marina","contato@patasunidas.example"],
   ["cantinhodosfocinhos","Cantinho dos Focinhos","São Paulo","Vila Maria",25,40,4.7,"Ana, Bruno, Clara, Daniel","contato@cantinhodosfocinhos.example"],

@@ -202,7 +202,7 @@ export default function Equipe() {
 
             {fotoGrupoDisponivel ? (
               <img
-                src="dist/images/equipe-grupo.jpg"
+                src="/images/equipe-grupo.jpg"
                 alt="Equipe do projeto GerenciaCÃO reunida"
                 onError={() => setFotoGrupoDisponivel(false)}
               />

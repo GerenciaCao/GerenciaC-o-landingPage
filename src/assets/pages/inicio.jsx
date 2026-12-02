@@ -43,7 +43,7 @@ function Inicio({ onExperimentar }) {
 
           {/* Imagem da mão segurando o celular. */}
           <img
-            src="./images/splashscreen.png"
+            src="/images/splashscreen.png"
             alt="Celular apresentando o GerenciaCÃO"
           />
 
