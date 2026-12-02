@@ -130,11 +130,12 @@ function DemonstracaoInterna(){
     }
   }
   return <section className={"gc-demo"+(iniciada?" gc-demo--iniciada":"")} aria-label="Demonstração navegável do GerenciaCÃO">
+    {!iniciada&&<button className="gc-demo__iniciar" type="button" onClick={()=>{abrirAba("inicio");requestAnimationFrame(()=>moldura.current?.querySelector(".gc-demo__nav-app button")?.focus({preventScroll:true}));}}>Demonstração</button>}
     <div className="gc-demo__inner">{iniciada&&<div className="gc-demo__explicacao" key={atual} aria-live="polite">
       <span className="gc-demo__etiqueta">{explicacao.secao}</span><h2>{explicacao.titulo}</h2><p>{explicacao.descricao}</p>
       <ul className="gc-demo__topicos">{explicacao.topicos.map(topico=><li key={topico}>{topico}</li>)}</ul>
       <div className="gc-demo__explorar"><strong>Experimente nesta tela</strong><p>{explicacao.explorar}</p></div></div>}
-      <div className="gc-demo__coluna-celular"><div className="gc-demo__aparelho" aria-label="Prévia interativa do aplicativo GerenciaCÃO">
+      <div className="gc-demo__coluna-celular"><div className="gc-demo__area-download"><div className="gc-demo__aparelho" aria-label="Prévia interativa do aplicativo GerenciaCÃO">
         <div ref={moldura} className="gc-demo__screen" data-tema={preferencias.tema||"Claro"} data-texto={preferencias.texto||"Padrão"} style={{filter:preferencias.brilho && preferencias.brilho!==100?`brightness(${preferencias.brilho/100})`:undefined}} data-cor={azul.includes(atual)?"azul":iniciada?"laranja":"creme"}>
           <div className="gc-demo__statusbar" aria-hidden="true"><span><Relogio/> ⚙</span><span>▴ ◔ ▰</span></div>
           {iniciada&&<CabecalhoApp key={atual} navegar={navegar} inicio={atual==="inicio"} perfil={perfil}/>}
@@ -142,6 +143,11 @@ function DemonstracaoInterna(){
           {historico.map((rota,i)=><div className="gc-demo__rolagem" key={i+"-"+rota.tela+"-"+(rota.alvo||"")} hidden={i!==historico.length-1}>{renderizar(rota)}</div>)}
           {iniciada&&<NavegacaoInterna tela={abaAtual} navegar={abrirAba}/>}<div className="gc-demo__barra-gesto" aria-hidden="true"/>
         </div></div>
-        {!iniciada&&<p className="gc-demo__instrucoes">Toque em <strong>“Demonstração”</strong> dentro do celular para explorar o GerenciaCÃO.</p>}
+        <a className="gc-demo__chamada-download" href="#baixar-gerenciacao">
+          <strong>Gostou do app?</strong>
+          <span>Baixe para Android abaixo</span>
+          <svg width="52" height="68" viewBox="0 0 52 68" fill="currentColor" aria-hidden="true"><path d="M17 3h18v32h14L26 65 3 35h14z" /></svg>
+        </a>
+        </div>
       </div></div></section>;
 }

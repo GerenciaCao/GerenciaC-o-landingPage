@@ -1,0 +1,7 @@
+/* Apresentação exclusiva da página Início. */
+.inicio-pagina .inicio-texto { gap: 24px; }
+.inicio-resumo { margin: 0; max-width: 480px; color: #684b38; font-size: 17px; line-height: 1.65; }
+.inicio-pagina .botao-teste { min-height: 48px; font-size: 16px; }
+@media (max-width: 700px) {
+  .inicio-resumo { font-size: 16px; }
+}

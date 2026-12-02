@@ -1,3 +1,5 @@
+import "./inicio.css";
+
 /* ==========================================
    PÁGINA INÍCIO — GERENCIACÃO
 ========================================== */
@@ -8,7 +10,7 @@
 // do App.jsx para abrir a página Funcionalidades.
 function Inicio({ onExperimentar }) {
   return (
-    <main>
+    <main className="inicio-pagina">
 
       {/* ==========================================
           SEÇÃO PRINCIPAL — APRESENTAÇÃO
@@ -28,12 +30,14 @@ function Inicio({ onExperimentar }) {
             <span>tantas vidas</span>
           </h1>
 
+          <p className="inicio-resumo">Um aplicativo para ONGs e cuidadores organizarem animais, cuidados, agenda e recursos do abrigo em um só lugar.</p>
+
           {/* Redireciona para a página Funcionalidades. */}
           <button
             className="botao-teste"
             onClick={onExperimentar}
           >
-            Experimente já
+            Explorar demonstração
           </button>
 
         </div>

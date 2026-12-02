@@ -208,3 +208,23 @@
 .gc-demo__topicos li { padding-left:4px; margin:10px 0; }
 .gc-demo__topicos li::marker { color:#783e19; }
 @media(max-width:850px) { .gc-demo__topicos { text-align:left; font-size:16px; } }
+
+/* A chamada ocupa seu próprio espaço, fora da tela interativa. */
+.gc-demo__coluna-celular { container-type: inline-size; }
+.gc-demo__area-download { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; min-width: 0; }
+.gc-demo__chamada-download { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 250px; padding: 20px 14px; border: 1px solid #73371640; background: #fff4cf; color: #633012; font-size: 17px; font-weight: 600; line-height: 1.45; text-align: center; text-decoration: none; border-radius: 18px; box-shadow: 0 6px 18px #73371618; }
+.gc-demo__chamada-download strong { font-size: 22px; font-weight: 800; line-height: 1.2; }
+.gc-demo__chamada-download svg { flex-shrink: 0; margin-top: 4px; }
+.gc-demo__chamada-download:hover { background: #fffaf0; }
+.gc-demo__chamada-download:focus-visible { outline: 3px solid #733716; outline-offset: 4px; }
+@container (min-width: 530px) {
+  .gc-demo__area-download { display: grid; grid-template-columns: minmax(0, 318px) 180px; justify-content: center; justify-items: center; align-items: center; gap: 20px; }
+}
+
+/* Entrada direta na mesma demonstração navegável. */
+.gc-demo { flex-direction: column; gap: 28px; }
+.gc-demo__iniciar { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; max-width: 100%; padding: 16px 24px; border: 0; border-radius: 14px; background: #733716; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.4; cursor: pointer; }
+.gc-demo__iniciar:hover { background: #53290f; }
+.gc-demo .gc-demo__iniciar:focus-visible { outline: 3px solid #733716; outline-offset: 4px; }
+@media (max-width: 600px) { .gc-demo__iniciar { width: 100%; max-width: 320px; font-size: 16px; } }
+

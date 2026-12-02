@@ -21,7 +21,7 @@
   justify-content: center;
   align-items: center;
   gap: 20px;
-  padding: 90px 6%;
+  padding: clamp(32px, 4vw, 56px) 6%;
   text-align: center;
 }
 
@@ -402,4 +402,16 @@
   .funcionalidades-encerramento {
     padding: 70px 6%;
   }
+}
+
+/* Download do aplicativo, isolado das demais páginas. */
+.funcionalidades-download { padding: clamp(44px, 7vw, 80px) 6%; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #fffbf5; border-top: 1px solid #f5e4c8; color: #733716; text-align: center; scroll-margin-top: 24px; }
+.funcionalidades-download h2 { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; max-width: 850px; font-size: clamp(28px, 4vw, 46px); line-height: 1.2; overflow-wrap: anywhere; }
+.funcionalidades-download__marca { display: block; width: clamp(230px, 26vw, 320px); max-width: 100%; height: auto; object-fit: contain; }
+.funcionalidades-download__botao { display: inline-flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; min-height: 52px; padding: 16px 24px; border: 2px solid transparent; border-radius: 14px; background: #ffad1f; color: #53290f; font-size: 16px; font-weight: 800; line-height: 1.4; text-decoration: none; box-shadow: 0 6px 18px #73371614; }
+.funcionalidades-download__botao svg { flex-shrink: 0; }
+.funcionalidades-download__botao:hover { background: #ff9916; }
+.funcionalidades-download__botao:focus-visible { outline: 3px solid #733716; outline-offset: 4px; }
+@media (max-width: 600px) {
+  .funcionalidades-download__botao { width: 100%; max-width: 360px; padding: 16px; }
 }

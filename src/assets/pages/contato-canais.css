@@ -100,7 +100,7 @@ a.contato-canal:focus-visible {
 
 
 
-/* WhatsApp: a imagem já tem seu próprio fundo */
+/* WhatsApp vetorial, sem fundo gravado na imagem. */
 .contato-canal-icone.whatsapp {
   width: 50px;
   height: 50px;
@@ -111,12 +111,11 @@ a.contato-canal:focus-visible {
   overflow: visible;
 }
 
-/* Imagem personalizada do WhatsApp */
-.contato-canal-icone.whatsapp img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* Ícone sem fundo, nítido em qualquer tamanho. */
+.contato-canal-icone.whatsapp svg {
+  width: 46px;
+  height: 46px;
+  color: #248c55;
 }
 
 

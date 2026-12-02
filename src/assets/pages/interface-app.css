@@ -106,8 +106,13 @@
 .app-vitrine,.app-dupla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .app-pagina .app-produto { width:100%; text-align:left; overflow:hidden; margin:0; padding:9px; }
 .app-lista .app-produto { margin:5px 0; }
-.app-produto-imagem { height:140px; display:grid; place-items:center; border-bottom:1px solid var(--linha); }
-.app-produto-imagem img,.app-oferta-foto { width:100%; height:100%; object-fit:contain; }
+/* Reserva áreas independentes para a embalagem e as informações do produto. */
+.app-vitrine .app-produto { min-width:0; display:flex; flex-direction:column; align-items:stretch; }
+.app-produto-imagem { width:100%; height:140px; flex:0 0 140px; min-width:0; min-height:0; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; padding:8px; overflow:hidden; border-bottom:1px solid var(--linha); }
+.app-produto-imagem img { display:block; width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; margin:0; object-fit:contain; object-position:center; }
+.app-vitrine .app-produto > strong { min-height:2.6em; overflow-wrap:anywhere; }
+.app-vitrine .app-produto > b { margin-top:auto; }
+.app-oferta-foto { width:100%; height:100%; object-fit:contain; }
 .app-produto-imagem img.app-produto-icone { width:40px; height:40px; opacity:.55; }
 .app-produto strong { margin-top:8px; font-size:14px; }
 .app-produto b { display:block; padding:6px 0; color:var(--cafe); }

@@ -145,11 +145,7 @@ export default function Contato() {
 
             
 <span className="contato-canal-icone whatsapp">
-  <IconeContato
-    caminho="/images/iconwhatsapp.jpg"
-    classe="contato-whatsapp-imagem"
-    Icone={FaWhatsapp}
-  />
+  <FaWhatsapp aria-hidden="true" />
 </span>
 
 
